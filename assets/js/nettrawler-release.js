@@ -46,8 +46,9 @@
       status.textContent = "Senaste tillgängliga versionen. Nedladdningen hämtas från GitHub.";
     })
     .catch(() => {
-      status.textContent = "Kunde inte kontrollera senaste versionen. Knapparna hämtar den tidigare verifierade versionen 0.1.0. Se alla versioner på GitHub för nyare utgåvor.";
+      status.textContent = "Kunde inte kontrollera senaste versionen. Knapparna hämtar den tidigare verifierade versionen 0.1.1. Se alla versioner på GitHub för nyare utgåvor.";
     })
     .finally(() => clearTimeout(timeout));
 })();
+
 
