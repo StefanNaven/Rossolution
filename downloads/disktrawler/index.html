@@ -13,17 +13,19 @@ permalink: /downloads/disktrawler/
     <p>Se vilka mappar och filer som tar plats på dina volymer. Storlekarna uppdateras medan skanningen pågår och de största mapparna flyttar uppåt.</p>
   </div>
 </section>
-<section class="tool-page-body">
+<section class="tool-page-body" data-disktrawler>
   <div class="container tool-page-grid">
     <div class="tool-workspace">
       <div class="tool-panel">
-        <div class="tool-panel-heading"><div><span class="mini-kicker">FÖRHANDSVERSION · 0.1.0</span><h2>Ladda ned DiskTrawler</h2></div></div>
+        <div class="tool-panel-heading"><div><span class="mini-kicker" data-release-badge>FÖRHANDSVERSION · 0.1.0</span><h2>Ladda ned DiskTrawler</h2></div></div>
         <p>För 64-bitars Windows 10 eller 11 med .NET Framework 4.8. Programmet körs direkt, utan installation.</p>
         <div class="hero-buttons">
-          <a class="button button-primary" href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/DiskTrawler-windows-x64.zip">Ladda ned för Windows (.zip) <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/DiskTrawler.exe">Hämta endast .exe <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" data-release-zip href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/DiskTrawler-windows-x64.zip">Ladda ned för Windows (.zip) <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" data-release-exe href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/DiskTrawler.exe">Hämta endast .exe <span aria-hidden="true">↓</span></a>
         </div>
-        <p>Version 0.1.0 hämtas från GitHub. <a href="https://github.com/StefanNaven/DiskTrawler/releases/tag/v0.1.0">Versionsinformation</a> · <a href="https://github.com/StefanNaven/DiskTrawler">Källkod på GitHub</a> · <a href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/SHA256SUMS.txt">SHA-256-kontrollsummor</a></p>
+        <p>Version <span data-release-version>0.1.0</span> hämtas från GitHub. <a data-release-notes href="https://github.com/StefanNaven/DiskTrawler/releases/tag/v0.1.0">Versionsinformation</a> · <a href="https://github.com/StefanNaven/DiskTrawler">Källkod på GitHub</a> · <a data-release-checksums href="https://github.com/StefanNaven/DiskTrawler/releases/download/v0.1.0/SHA256SUMS.txt">SHA-256-kontrollsummor</a></p>
+        <p data-release-status role="status" aria-live="polite">Knapparna hämtar version 0.1.0. <a href="https://github.com/StefanNaven/DiskTrawler/releases">Se alla versioner på GitHub</a>.</p>
+        <p><a href="https://github.com/StefanNaven/DiskTrawler/releases">Alla versioner på GitHub</a></p>
         <div class="toolbox-note">
           <strong>Kom igång</strong>
           <p>Packa upp ZIP-filen och öppna <code>DiskTrawler.exe</code>. Välj en volym eller mapp och klicka på <strong>Skanna</strong>. Knapparna <strong>Ljust</strong> och <strong>Mörkt</strong> växlar tema; ditt val sparas till nästa start.</p>
@@ -39,9 +41,10 @@ permalink: /downloads/disktrawler/
         <h2>Lokal diskanalys</h2>
         <p>Analysen sker lokalt på din dator. Appen raderar eller ändrar inga av de skannade filerna.</p>
         <p>Storlekarna avser logisk filstorlek. Länkar och objekt som inte kan läsas hoppas över och loggas.</p>
-        <p>Det här är en förhandsversion för utvärdering. Programfilen är inte digitalt signerad.</p>
+        <p><span data-release-kind>Det här är en förhandsversion för utvärdering.</span> Programfilen är inte digitalt signerad.</p>
         <a class="text-link" href="mailto:info@rossolution.se?subject=DiskTrawler">Synpunkter och felrapporter <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
   </div>
 </section>
+<script defer src="{{ '/assets/js/disktrawler-release.js' | relative_url }}"></script>
