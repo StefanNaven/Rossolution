@@ -37,10 +37,13 @@ function sunTimes(now,coords){
  return events.join(' · ') || (prev?'Solen är uppe hela dygnet':'Solen går inte upp i dag')
 }
 // Approximate illuminated part of the Moon from the solar and lunar longitudes.
-function lunar(time){
+function elongation(time){
  const days=time/86400000-10957.5, rad=Math.PI/180,s=x=>Math.sin(x*rad)
  const D=297.8502+12.190749*days,M=357.529+.98560028*days,P=134.963+13.064993*days
- const angle=(D+6.289*s(P)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)-1.915*s(M))*rad
+ return (D+6.289*s(P)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)-1.915*s(M))*rad
+}
+function lunar(time){
+ const angle=elongation(time)
  const lit=Math.sin(angle)>=0?1:0,c=Math.cos(angle)
  return 'M0 -53 A53 53 0 0 '+lit+' 0 53 A'+Math.abs(53*c)+' 53 0 0 '+(c>=0?1-lit:lit)+' 0 -53Z'
 }
@@ -50,9 +53,23 @@ else {
  const dark=matchMedia('(prefers-color-scheme: dark)'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const get=k=>{try{return localStorage.getItem('rossolution-'+k)}catch{return null}}
  const save=(k,v)=>{try{localStorage.setItem('rossolution-'+k,v)}catch{}}
+ // Preview only in this tab, including when opening an article or using Back.
+ function readPreview(){
+  try{
+   const value=sessionStorage.getItem('rossolution-preview')
+   return Object.hasOwn(names,value)?value:null
+  }catch{return null}
+ }
+ function setPreview(value){
+  preview=value
+  try{
+   if(value) sessionStorage.setItem('rossolution-preview',value)
+   else sessionStorage.removeItem('rossolution-preview')
+  }catch{}
+ }
  const names={dawn:'Gryning',day:'Dag',dusk:'Skymning',night:'Natt'}
  const modes={light:'Ljust',dark:'Mörkt',system:'System',auto:'Dynamiskt'}
- let mode=Object.hasOwn(modes,get('mode'))?get('mode'):'auto', preview=null, exact=null, note='',pending=false
+ let mode=Object.hasOwn(modes,get('mode'))?get('mode'):'auto', preview=readPreview(), exact=null, note='',pending=false
  function fallback(){
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
   const p=zones[zone] || Object.entries(zones).find(([key])=>{try{return new Intl.DateTimeFormat('en',{timeZone:key}).resolvedOptions().timeZone===zone}catch{return false}})?.[1]
@@ -63,11 +80,14 @@ else {
   const now=Date.now(),coords=exact||estimate[0]
   const phase=preview||({light:'day',dark:'night',system:dark.matches?'night':'day',auto:daylight(now,coords)})[mode]
   root.dataset.sky=phase
+  const angle=elongation(now)*(coords[0]<0?-1:1)
+  const moonIndex=(Math.round(angle*16/Math.PI)%32+32)%32
   // Only the built-in illustrations define SVG fragments for the four light conditions.
   for(const img of document.querySelectorAll('.perspective-art img,.news-image img,.article-image img,.tool-illustration')){
    const url=new URL(img.src)
    if(url.origin!==location.origin || !/^\/assets\/images\/(architecture|compass|news-(architecture|default|security))\.svg$/.test(url.pathname)) continue
-   url.hash=phase==='day'?'':phase
+   const hasMoon=!url.pathname.endsWith('/news-architecture.svg')
+   url.hash=phase==='night'&&hasMoon?'night-'+moonIndex:phase==='day'?'':phase
    if(img.src!==url.href) img.src=url.href
   }
   $('phase')?.setAttribute('d',lunar(now))
@@ -109,19 +129,19 @@ else {
  })
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){
   if(!$('panel').hidden){panel(false);$('display').focus()}
-  else if(preview){preview=null;render()}
+  else if(preview){setPreview(null);render()}
   menu(false)
  }})
  for(const btn of $('modes').children)btn.onclick=()=>{
-  mode=btn.value;preview=null;save('mode',mode);render()
+  mode=btn.value;setPreview(null);save('mode',mode);render()
   if(mode!=='auto')panel(false)
  }
  for(const btn of $('phases').children)btn.onclick=()=>{
-  preview=btn.value;render();panel(false);$('restore').focus({preventScroll:true})
+  setPreview(btn.value);render();panel(false);$('restore').focus({preventScroll:true})
  }
- $('restore').onclick=()=>{preview=null;render();$('display').focus({preventScroll:true})}
+ $('restore').onclick=()=>{setPreview(null);render();$('display').focus({preventScroll:true})}
  $('locate').onclick=()=>{
-  preview=null;note=''
+  setPreview(null);note=''
   if(exact){exact=null;render();return}
   function fail(){pending=false;note='Plats saknas. Tidszonen används.';render()}
   if(!navigator.geolocation)return fail()
@@ -131,6 +151,12 @@ else {
   },fail,{timeout:10000,maximumAge:600000,enableHighAccuracy:false})}catch{fail()}
  }
  function refresh(){estimate=fallback();render()}
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return
+  preview=readPreview()
+  if(Object.hasOwn(modes,get('mode')))mode=get('mode')
+  motion();refresh()
+ })
  motion();render()
  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')))
  setInterval(refresh,60000)

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
 <style>
 .scene{--sky:#90c9cf;--horizon:#fbedcf;--sun:#fff7d5;--water:#73afba;--far:#7c9f9e;--trees:#43696c;--shore:#23585c;--rocks:#103f42;--house:#9c3924;--shade:#682b26;--lamp:#23424a;--trim:#fff1d2;--sail:#fff4d8;--hull:#fff1cf;--reflection:#a14531;}
-#dawn:target ~ .scene{--sky:#dfbfcd;--horizon:#ffe6ba;--sun:#fffbda;--water:#a3b8c2;--far:#b2999e;--trees:#876d7b;--shore:#594b5e;--rocks:#39334a;--house:#ac4c3a;}
-#dusk:target ~ .scene{--sky:#855f82;--horizon:#ff9b61;--sun:#ffda8b;--water:#956a76;--far:#995b64;--trees:#623f59;--shore:#492d4a;--rocks:#211e35;--house:#903a33;--shade:#532331;--lamp:#ffdf8a;--trim:#e3a284;--reflection:#ffbf62;--sail:#ffddad;--hull:#ffd4a8;}
-#night:target ~ .scene{--sky:#071833;--horizon:#425577;--sun:#d7e3ef;--water:#243e5b;--far:#374663;--trees:#192e47;--shore:#102339;--rocks:#081929;--house:#542938;--shade:#271d2d;--lamp:#ffdc76;--trim:#917069;--reflection:#ffd465;--sail:#98aabd;--hull:#a5b2c5;}
+[id^="dawn"]:target ~ .scene{--sky:#dfbfcd;--horizon:#ffe6ba;--sun:#fffbda;--water:#a3b8c2;--far:#b2999e;--trees:#876d7b;--shore:#594b5e;--rocks:#39334a;--house:#ac4c3a;}
+[id^="dusk"]:target ~ .scene{--sky:#855f82;--horizon:#ff9b61;--sun:#ffda8b;--water:#956a76;--far:#995b64;--trees:#623f59;--shore:#492d4a;--rocks:#211e35;--house:#903a33;--shade:#532331;--lamp:#ffdf8a;--trim:#e3a284;--reflection:#ffbf62;--sail:#ffddad;--hull:#ffd4a8;}
+[id^="night"]:target ~ .scene{--sky:#071833;--horizon:#425577;--sun:#d7e3ef;--water:#243e5b;--far:#374663;--trees:#192e47;--shore:#102339;--rocks:#081929;--house:#542938;--shade:#271d2d;--lamp:#ffdc76;--trim:#917069;--reflection:#ffd465;--sail:#98aabd;--hull:#a5b2c5;}
 .stars{display:none}
-#night:target ~ .scene .stars{display:inline}
-#night:target ~ .scene .sun{display:none}
+[id^="night"]:target ~ .scene .stars{display:inline}
+[id^="night"]:target ~ .scene .sun{display:none}
 #dusk:target ~ .scene .sun{transform:translateY(60px)}
 #dawn:target ~ .scene .sun{transform:translateY(40px)}
 </style>

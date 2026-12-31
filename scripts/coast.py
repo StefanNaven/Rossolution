@@ -13,17 +13,25 @@ def palette(line):
 def save(name,art,h=360):
     css = ''
     for line,mode in zip(theme,['day','dawn','dusk','night']):
-        selector = '.scene' if mode=='day' else '#'+mode+':target ~ .scene'
+        selector = '.scene' if mode=='day' else f'[id^="{mode}"]:target ~ .scene'
         css+=selector+'{'+''.join('--'+k+':'+v+';' for k,v in palette(line).items())+'}\n'
+    targets = '<g id="night"/>'
+    if 'class="moon"' in art:
+        # External SVG images cannot read the document's JS or CSS. Select the
+        # nearest phase via a fragment; the unnumbered night view is full.
+        css += '.moon path{display:none}\n#night:target ~ .scene .m16{display:inline}\n'
+        for i in range(32):
+            targets += f'<g id="night-{i}"/>'
+            css += f'#night-{i}:target ~ .scene .m{i}{{display:inline}}\n'
     s=f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {h}">
 <style>
 {css}.stars{{display:none}}
-#night:target ~ .scene .stars{{display:inline}}
-#night:target ~ .scene .sun{{display:none}}
+[id^="night"]:target ~ .scene .stars{{display:inline}}
+[id^="night"]:target ~ .scene .sun{{display:none}}
 #dusk:target ~ .scene .sun{{transform:translateY(60px)}}
 #dawn:target ~ .scene .sun{{transform:translateY(40px)}}
 </style>
-<g id="night"/><g id="dawn"/><g id="dusk"/>
+{targets}<g id="dawn"/><g id="dusk"/>
 <g class="scene">
 <defs>
 <linearGradient id="skyline" x2="0" y2="1">
@@ -70,12 +78,21 @@ def water(y,h,x,seed=3):
             d+=f'M{b} {a}h{r.randrange(3,47)}'
         s+=line(d,colour,1.6,f'opacity="{alpha}"')
     return s
+def moon(x,y,r):
+    phases=circle(0,0,50,'#ffffff0a')
+    for i in range(1,32):
+        c=cos(2*pi*i/32)
+        lit=int(i<=16)
+        arc=f'A{abs(50*c):.2f} 50 0 0 {1-lit if c>=0 else lit} 0 -50'
+        phases+=path(f'M0 -50 A50 50 0 0 {lit} 0 50 {arc}Z','#fff2c9',f'class="m{i}"')
+    return f'<g class="moon" transform="translate({x} {y}) scale({r/50:.3f})">{phases}</g>'
+
 def view(y,x,sy,r,h=360):
     sky=path(f'M0 0H640V{y+2}H0Z','url(#skyline)')
     rng=Random(x)
     stars=''.join(f'M{rng.randrange(640)} {rng.randrange(y)}h.2' for i in range(72))
     sky+=circle(x,sy,r,'@sun','class="sun"')
-    sky+='<g class="stars">'+line(stars,'#fff4cf',1.8,'stroke-linecap="round"')+circle(x,sy,r*.46,'#fff2c9')+'</g>'
+    sky+='<g class="stars">'+line(stars,'#fff4cf',1.8,'stroke-linecap="round"')+moon(x,sy,r*.46)+'</g>'
     sky+=path('M-28 79q97 -6 109 -11q54 -17 104 3l96 8ZM332 40q120 -18 135 -6l80 6Z','#fff','opacity=".19"')
     sky+=island(-76,y+2,550,39,'@far',1,False)+island(336,y+2,431,51,'@far',4,False)
     return sky+water(y,h,x)
@@ -96,22 +113,44 @@ def hut(x,y,k):
         s+=line(f'M{53+dx} -37v18m-7 -9h14','@trim',1.5)
     return group(s,x,y,k)
 def bridge():
-    s=view(274,435,121,78,492)+gulls(117,83,1.15)
-    s+=island(-164,287,389,80,'@trees',2)+island(420,285,358,67,'@trees',4)
-    s+=island(-180,326,342,80,'@shore',1,False)+island(513,309,285,52,'@shore',5,False)
-    s+=path('M0 245L100 243L127 263L151 295L0 306ZM505 254L526 232L640 226V287L483 281Z','@shore')
-    s+=hut(31,244,.79)+hut(545,230,.56)
-    s+=line('M-5 252Q320 178 645 239','@rocks',3)
-    s+=line(''.join('M%d %.1fv14'%(i,252-148*((i+5)/650)+135*((i+5)/650)**2) for i in range(0,640,12)),'@rocks',2)
-    s+=path('M-5 264Q320 190 645 251V266Q320 205 -5 279Z','@rocks')
-    s+=line('M-5 262Q320 188 645 249','@trim',3)
-    for x in [125,487]:
-        s+=path(f'M{x} 245h27l6 88h-38Z','@shore')+path(f'M{x} 245h8v88h-13Z','@rocks')
-        s+=line(f'M{x-9} 338h52m-43 5h32m-40 7h30','@rocks',3,'opacity=".55"')
-    s+=sail(351,374,.99)
-    s+=island(-122,413,318,80,'@rocks',5,False)+island(425,465,423,97,'@shore',11,True)
-    s+=path('M0 373l38 -12 54 28 79 15 79 51 115 38H0ZM372 495l84 -58 70 -13 38 -34 76 -14v120Z','@rocks')
-    s+=path('M0 374l36 -14 54 25 84 19 76 51 -125 -44ZM450 443l82 -25 35 -30 73 -15v8L530 431Z','@trees')
+    # A short crossing between wooded banks, seen from the water.
+    s=view(274,392,126,76,492)+gulls(134,94,1.15)
+    s+=island(-146,281,452,80,'@trees',2)+island(365,279,428,75,'@trees',6)
+    s+=island(-160,293,426,102,'@shore',1)+island(391,294,425,99,'@shore',7)
+    # The rail and low deck follow the slight curve of the road.
+    s+=line('M206 251Q321 239 436 249','@rocks',2)
+    s+=line(''.join(f'M{x} {245+(x-331)**2/2450:.1f}v10' for x in range(221,427,9)),'@rocks',1.5)
+    s+=path('M205 261Q321 249 435 259V267Q321 257 205 269Z','@rocks')
+    s+=line('M205 260Q321 248 435 258','@trim',2)
+    for x in (237,391):
+        s+=path(f'M{x} 261h15l4 24h-22Z','@rocks')
+    s+=path('M0 224L72 213L161 231L231 253L261 286L180 304L0 335ZM640 183L546 199L483 241L414 249L381 285L447 301L640 332Z','@shore')
+    s+=path('M0 335L184 303L264 287L226 277L119 285L75 304L0 315ZM640 335L380 287L429 279L485 297L525 286L601 298L640 318Z','@rocks')
+    s+=path('M0 314L75 296L122 277L196 272L262 287L181 279L83 310ZM640 315L560 292L495 298L433 279L383 286L430 272L520 282L566 276Z','@trees')
+    s+=line('M257 291h15m-38 4h27m-57 9h31m144 -14h24m-12 5h33m-6 7h30','@rocks',2,'opacity=".68"')
+    # A boathouse and small landing stages at the water's edge.
+    s+=hut(43,303,.76)
+    s+=line('M0 303H179M508 323H648','@rocks',6)
+    s+=line('M0 300H179M508 320H648','@trim',1.8)
+    s+=line('M26 303v29M72 302v25M133 299v34M172 296v31M514 312v27M553 317v24M620 316v31','@rocks',4)
+    s+=line('M131 335h6m31 -5h11m332 12h7m30 3h7','@trees',2)
+    # The near pier projects into the foreground. An uncluttered channel remains open.
+    s+=path('M0 359L66 362L208 396V413L0 400Z','@rocks')
+    s+=path('M0 343L64 347L212 394L0 388Z','@trees')
+    s+=line('M0 388L212 394M0 343L64 347L212 394','@trim',2)
+    s+=line('M2 361L109 362M2 370L135 371M2 377L167 382','@shore',2)
+    for x,y in [(187,421),(71,445)]:
+        s+=path(f'M{x} {y}v-70l14 -1v71Z','@rocks')
+        s+=line(f'M{x+3} {y-68}v37','@trees',3)
+        s+=line(f'M{x} {y-70}h13','@trim',3)
+    s+=line('M197 362Q232 393 279 373','@trim',2)
+    s+=path('M270 365Q347 381 425 365L405 396H298Z','@house')
+    s+=path('M270 365Q326 356 410 358L425 365Q345 380 270 365','@shade')
+    s+=line('M270 365Q347 381 425 365M299 389H410','@sail',4)
+    s+=line('M316 360l11 10m35 -11 9 10','@trim',4)
+    s+=line('M276 400h135m-108 6h64m-49 7h80m-59 7h29','@reflection',4,'opacity=".65"')
+    s+=path('M0 422L104 434L139 454L207 466L271 492H0ZM389 492L464 455L522 447L578 401L640 387V492Z','@rocks')
+    s+=path('M0 420L99 427L141 453L207 466L126 457ZM457 460L510 441L578 399L640 383V395L582 411L525 450Z','@trees')
     return s
 save('architecture',bridge(),492)
 

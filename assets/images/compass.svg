@@ -1,16 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 448">
 <style>
 .scene{--sky:#90c9cf;--horizon:#fbedcf;--sun:#fff7d5;--water:#73afba;--far:#7c9f9e;--trees:#43696c;--shore:#23585c;--rocks:#103f42;--house:#9c3924;--shade:#682b26;--lamp:#23424a;--trim:#fff1d2;--sail:#fff4d8;--hull:#fff1cf;--reflection:#a14531;}
-#dawn:target ~ .scene{--sky:#dfbfcd;--horizon:#ffe6ba;--sun:#fffbda;--water:#a3b8c2;--far:#b2999e;--trees:#876d7b;--shore:#594b5e;--rocks:#39334a;--house:#ac4c3a;}
-#dusk:target ~ .scene{--sky:#855f82;--horizon:#ff9b61;--sun:#ffda8b;--water:#956a76;--far:#995b64;--trees:#623f59;--shore:#492d4a;--rocks:#211e35;--house:#903a33;--shade:#532331;--lamp:#ffdf8a;--trim:#e3a284;--reflection:#ffbf62;--sail:#ffddad;--hull:#ffd4a8;}
-#night:target ~ .scene{--sky:#071833;--horizon:#425577;--sun:#d7e3ef;--water:#243e5b;--far:#374663;--trees:#192e47;--shore:#102339;--rocks:#081929;--house:#542938;--shade:#271d2d;--lamp:#ffdc76;--trim:#917069;--reflection:#ffd465;--sail:#98aabd;--hull:#a5b2c5;}
+[id^="dawn"]:target ~ .scene{--sky:#dfbfcd;--horizon:#ffe6ba;--sun:#fffbda;--water:#a3b8c2;--far:#b2999e;--trees:#876d7b;--shore:#594b5e;--rocks:#39334a;--house:#ac4c3a;}
+[id^="dusk"]:target ~ .scene{--sky:#855f82;--horizon:#ff9b61;--sun:#ffda8b;--water:#956a76;--far:#995b64;--trees:#623f59;--shore:#492d4a;--rocks:#211e35;--house:#903a33;--shade:#532331;--lamp:#ffdf8a;--trim:#e3a284;--reflection:#ffbf62;--sail:#ffddad;--hull:#ffd4a8;}
+[id^="night"]:target ~ .scene{--sky:#071833;--horizon:#425577;--sun:#d7e3ef;--water:#243e5b;--far:#374663;--trees:#192e47;--shore:#102339;--rocks:#081929;--house:#542938;--shade:#271d2d;--lamp:#ffdc76;--trim:#917069;--reflection:#ffd465;--sail:#98aabd;--hull:#a5b2c5;}
+.moon path{display:none}
+#night:target ~ .scene .m16{display:inline}
+#night-0:target ~ .scene .m0{display:inline}
+#night-1:target ~ .scene .m1{display:inline}
+#night-2:target ~ .scene .m2{display:inline}
+#night-3:target ~ .scene .m3{display:inline}
+#night-4:target ~ .scene .m4{display:inline}
+#night-5:target ~ .scene .m5{display:inline}
+#night-6:target ~ .scene .m6{display:inline}
+#night-7:target ~ .scene .m7{display:inline}
+#night-8:target ~ .scene .m8{display:inline}
+#night-9:target ~ .scene .m9{display:inline}
+#night-10:target ~ .scene .m10{display:inline}
+#night-11:target ~ .scene .m11{display:inline}
+#night-12:target ~ .scene .m12{display:inline}
+#night-13:target ~ .scene .m13{display:inline}
+#night-14:target ~ .scene .m14{display:inline}
+#night-15:target ~ .scene .m15{display:inline}
+#night-16:target ~ .scene .m16{display:inline}
+#night-17:target ~ .scene .m17{display:inline}
+#night-18:target ~ .scene .m18{display:inline}
+#night-19:target ~ .scene .m19{display:inline}
+#night-20:target ~ .scene .m20{display:inline}
+#night-21:target ~ .scene .m21{display:inline}
+#night-22:target ~ .scene .m22{display:inline}
+#night-23:target ~ .scene .m23{display:inline}
+#night-24:target ~ .scene .m24{display:inline}
+#night-25:target ~ .scene .m25{display:inline}
+#night-26:target ~ .scene .m26{display:inline}
+#night-27:target ~ .scene .m27{display:inline}
+#night-28:target ~ .scene .m28{display:inline}
+#night-29:target ~ .scene .m29{display:inline}
+#night-30:target ~ .scene .m30{display:inline}
+#night-31:target ~ .scene .m31{display:inline}
 .stars{display:none}
-#night:target ~ .scene .stars{display:inline}
-#night:target ~ .scene .sun{display:none}
+[id^="night"]:target ~ .scene .stars{display:inline}
+[id^="night"]:target ~ .scene .sun{display:none}
 #dusk:target ~ .scene .sun{transform:translateY(60px)}
 #dawn:target ~ .scene .sun{transform:translateY(40px)}
 </style>
-<g id="night"/><g id="dawn"/><g id="dusk"/>
+<g id="night"/><g id="night-0"/><g id="night-1"/><g id="night-2"/><g id="night-3"/><g id="night-4"/><g id="night-5"/><g id="night-6"/><g id="night-7"/><g id="night-8"/><g id="night-9"/><g id="night-10"/><g id="night-11"/><g id="night-12"/><g id="night-13"/><g id="night-14"/><g id="night-15"/><g id="night-16"/><g id="night-17"/><g id="night-18"/><g id="night-19"/><g id="night-20"/><g id="night-21"/><g id="night-22"/><g id="night-23"/><g id="night-24"/><g id="night-25"/><g id="night-26"/><g id="night-27"/><g id="night-28"/><g id="night-29"/><g id="night-30"/><g id="night-31"/><g id="dawn"/><g id="dusk"/>
 <g class="scene">
 <defs>
 <linearGradient id="skyline" x2="0" y2="1">
@@ -23,8 +57,39 @@
 <path fill="url(#skyline)" d="M0 0H640V243H0Z" />
 <circle cx="499" cy="124" r="72" fill="var(--sun)" class="sun"/>
 <g class="stars"><path fill="none" d="M116 45h.2M511 77h.2M600 124h.2M277 138h.2M122 175h.2M258 16h.2M267 109h.2M297 193h.2M400 189h.2M176 64h.2M456 224h.2M319 191h.2M398 231h.2M576 214h.2M158 22h.2M185 198h.2M552 46h.2M411 96h.2M594 48h.2M197 35h.2M469 93h.2M182 240h.2M555 107h.2M478 120h.2M380 232h.2M60 47h.2M49 139h.2M283 66h.2M129 49h.2M132 55h.2M379 158h.2M398 218h.2M136 207h.2M359 5h.2M608 193h.2M524 101h.2M493 230h.2M619 188h.2M492 0h.2M160 147h.2M584 86h.2M426 233h.2M7 61h.2M319 21h.2M292 197h.2M229 201h.2M186 97h.2M169 10h.2M343 107h.2M223 37h.2M545 117h.2M440 235h.2M294 203h.2M503 53h.2M53 60h.2M340 94h.2M598 205h.2M594 9h.2M336 47h.2M166 5h.2M401 73h.2M49 158h.2M213 117h.2M193 27h.2M319 54h.2M581 227h.2M262 199h.2M107 23h.2M304 202h.2M104 18h.2M155 125h.2M176 190h.2" stroke="#fff4cf" stroke-width="1.8" stroke-linecap="round"/>
-<circle cx="499" cy="124" r="33.120000000000005" fill="#fff2c9" />
-</g><path fill="#fff" d="M-28 79q97 -6 109 -11q54 -17 104 3l96 8ZM332 40q120 -18 135 -6l80 6Z" opacity=".19"/>
+<g class="moon" transform="translate(499 124) scale(0.662)"><circle cx="0" cy="0" r="50" fill="#ffffff0a" />
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A49.04 50 0 0 0 0 -50Z" class="m1"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A46.19 50 0 0 0 0 -50Z" class="m2"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A41.57 50 0 0 0 0 -50Z" class="m3"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A35.36 50 0 0 0 0 -50Z" class="m4"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A27.78 50 0 0 0 0 -50Z" class="m5"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A19.13 50 0 0 0 0 -50Z" class="m6"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A9.75 50 0 0 0 0 -50Z" class="m7"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A0.00 50 0 0 0 0 -50Z" class="m8"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A9.75 50 0 0 1 0 -50Z" class="m9"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A19.13 50 0 0 1 0 -50Z" class="m10"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A27.78 50 0 0 1 0 -50Z" class="m11"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A35.36 50 0 0 1 0 -50Z" class="m12"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A41.57 50 0 0 1 0 -50Z" class="m13"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A46.19 50 0 0 1 0 -50Z" class="m14"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A49.04 50 0 0 1 0 -50Z" class="m15"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 1 0 50 A50.00 50 0 0 1 0 -50Z" class="m16"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A49.04 50 0 0 0 0 -50Z" class="m17"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A46.19 50 0 0 0 0 -50Z" class="m18"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A41.57 50 0 0 0 0 -50Z" class="m19"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A35.36 50 0 0 0 0 -50Z" class="m20"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A27.78 50 0 0 0 0 -50Z" class="m21"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A19.13 50 0 0 0 0 -50Z" class="m22"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A9.75 50 0 0 0 0 -50Z" class="m23"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A0.00 50 0 0 0 0 -50Z" class="m24"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A9.75 50 0 0 1 0 -50Z" class="m25"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A19.13 50 0 0 1 0 -50Z" class="m26"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A27.78 50 0 0 1 0 -50Z" class="m27"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A35.36 50 0 0 1 0 -50Z" class="m28"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A41.57 50 0 0 1 0 -50Z" class="m29"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A46.19 50 0 0 1 0 -50Z" class="m30"/>
+<path fill="#fff2c9" d="M0 -50 A50 50 0 0 0 0 50 A49.04 50 0 0 1 0 -50Z" class="m31"/>
+</g></g><path fill="#fff" d="M-28 79q97 -6 109 -11q54 -17 104 3l96 8ZM332 40q120 -18 135 -6l80 6Z" opacity=".19"/>
 <path fill="var(--far)" d="M-76,243 -73,238 -70,237 -67,237 -64,235 -61,234 -58,232 -55,231 -52,232 -49,232 -46,228 -43,229 -40,227 -37,229 -34,227 -31,226 -28,227 -25,224 -22,224 -19,226 -16,226 -13,224 -10,222 -7,223 -4,223 -1,222 2,223 5,222 8,220 11,220 14,220 17,219 20,219 23,217 26,217 29,218 32,215 35,215 38,215 41,216 44,213 47,214 50,216 53,216 56,215 59,215 62,215 65,217 68,216 71,216 74,218 77,217 80,216 83,216 86,217 89,217 92,218 95,217 98,215 101,215 104,215 107,214 110,213 113,212 116,213 119,212 122,211 125,210 128,210 131,211 134,210 137,212 140,211 143,210 146,209 149,210 152,211 155,212 158,211 161,210 164,210 167,211 170,210 173,212 176,210 179,209 182,209 185,209 188,209 191,208 194,206 197,208 200,205 203,204 206,203 209,203 212,203 215,203 218,203 221,204 224,205 227,203 230,204 233,205 236,205 239,206 242,207 245,207 248,207 251,208 254,208 257,209 260,211 263,211 266,211 269,210 272,210 275,210 278,210 281,210 284,211 287,210 290,210 293,212 296,212 299,212 302,210 305,212 308,213 311,212 314,213 317,214 320,215 323,214 326,216 329,217 332,216 335,217 338,219 341,219 344,221 347,220 350,221 353,222 356,222 359,220 362,221 365,222 368,221 371,221 374,223 377,223 380,222 383,221 386,222 389,221 392,221 395,222 398,223 401,221 404,222 407,223 410,225 413,224 416,225 419,225 422,227 425,227 428,229 431,229 434,228 437,228 440,231 443,230 446,232 449,231 452,232 455,234 458,235 461,237 464,235 467,239 470,238 473,241 Z" />
 <path fill="var(--far)" d="M336,243 339,239 342,236 345,234 348,233 351,230 354,227 357,226 360,224 363,225 366,223 369,223 372,222 375,222 378,221 381,218 384,218 387,217 390,216 393,217 396,216 399,214 402,213 405,211 408,210 411,212 414,209 417,208 420,208 423,208 426,207 429,208 432,205 435,206 438,207 441,208 444,207 447,208 450,208 453,208 456,209 459,210 462,209 465,209 468,209 471,208 474,206 477,207 480,206 483,204 486,204 489,202 492,201 495,201 498,199 501,201 504,201 507,201 510,200 513,202 516,202 519,201 522,202 525,201 528,200 531,202 534,202 537,201 540,198 543,198 546,198 549,196 552,195 555,194 558,194 561,191 564,190 567,190 570,191 573,191 576,194 579,194 582,193 585,195 588,197 591,196 594,198 597,198 600,201 603,202 606,201 609,202 612,202 615,200 618,202 621,202 624,202 627,202 630,200 633,202 636,203 639,204 642,202 645,205 648,207 651,208 654,210 657,211 660,210 663,213 666,214 669,214 672,215 675,213 678,216 681,215 684,214 687,215 690,214 693,215 696,216 699,215 702,217 705,216 708,217 711,216 714,217 717,218 720,221 723,221 726,222 729,224 732,225 735,224 738,227 741,229 744,227 747,229 750,229 753,232 756,232 759,235 762,237 765,241 Z" />
 <path fill="url(#sea)" d="M0 241H640V448H0Z" />
