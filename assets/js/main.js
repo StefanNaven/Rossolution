@@ -1,32 +1,5 @@
 "use strict";
 
-// Mobilmeny med stöd för tangentbord, aria-expanded och stängning efter navigation.
-const menuButton = document.querySelector(".menu-toggle");
-const menu = document.getElementById("primary-nav");
-if (menuButton && menu) {
-  const closeMenu = () => {
-    menu.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Öppna menyn");
-  };
-  menuButton.addEventListener("click", () => {
-    const nextOpen = menuButton.getAttribute("aria-expanded") !== "true";
-    menu.classList.toggle("is-open", nextOpen);
-    menuButton.setAttribute("aria-expanded", String(nextOpen));
-    menuButton.setAttribute("aria-label", nextOpen ? "Stäng menyn" : "Öppna menyn");
-  });
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
-  document.addEventListener("click", (event) => {
-    if (!menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-  });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 680) closeMenu();
-  });
-}
-
 // Kategorier för artiklar – fungerar utan externa bibliotek.
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
 const articles = [...document.querySelectorAll(".archive-grid .news-card")];

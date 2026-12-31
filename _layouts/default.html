@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a111f">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#133e47">
+  <meta name="color-scheme" content="light dark">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Rossolution</title>
   <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
   <meta property="og:locale" content="sv_SE">
@@ -19,42 +19,43 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="/assets/css/harbour.css">
+  <script defer src="/assets/js/zones.js"></script>
+  <script defer src="/assets/js/display.js"></script>
   <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
   {% if page.tools_js %}<script type="module" src="{{ '/assets/js/tools-ui.mjs' | relative_url }}"></script>{% endif %}
 </head>
-<body>
+<body{% if page.home %} class="home"{% endif %}>
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
-  <header class="site-header" id="top">
-    <div class="container nav-shell">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Rossolution – till startsidan">
-        <img src="{{ '/assets/images/logo-mark.svg' | relative_url }}" alt="" width="44" height="44">
-        <span class="brand-lockup"><strong>rossolution<span class="brand-period">.</span></strong><small>Identity · Security · Infrastructure</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Öppna menyn">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Huvudnavigering">
-        <a href="{{ '/#expertis' | relative_url }}">Expertis</a>
-        <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools/' %} aria-current="page"{% endif %}>IT-verktyg</a>
-        <a href="{{ '/articles/' | relative_url }}"{% if page.url contains '/articles/' %} aria-current="page"{% endif %}>Artiklar</a>
-        <a href="{{ '/#om' | relative_url }}">Om Rossolution</a>
-        <a class="nav-contact" href="{{ '/#kontakt' | relative_url }}">Ta kontakt <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+<header id="top" class="mast"><a href="/" class="brand">rossolution.</a>
+<nav id="links"><a href="/#expertis">Expertis</a><a href="/#om">Om Rossolution</a><a href="/tools/">Verktyg</a><a href="/articles/">Artiklar</a><a class="mobile-contact" href="/#kontakt">Kontakt</a></nav>
+<button id="display" aria-expanded="false" aria-controls="panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Visning<span>⌄</span></button>
+<a class="cta contact" href="/#kontakt">Ta kontakt　↗</a>
+<button id="menu" aria-label="Meny" aria-expanded="false" aria-controls="links">☰</button>
+<section id="panel" hidden aria-label="Visningsinställningar">
+<div class="row"><strong>Visningsläge</strong><button id="close" aria-label="Stäng">×</button></div>
+<div class="opts" id="modes"><button value="light">Ljust</button><button value="dark">Mörkt</button><button value="system">System</button><button value="auto">Dynamiskt</button></div>
+<div id="local"><p id="where"></p><button class="under" id="locate">Använd enhetens position</button><p class="fine">Positionen används bara i den här fliken. Utan platsåtkomst används en uppskattning från tidszonen.</p></div>
+<p id="info" aria-live="polite"></p>
+<strong>Prova en tid på dygnet</strong>
+<div class="opts" id="phases"><button value="dawn">Gryning</button><button value="day">Dag</button><button value="dusk">Skymning</button><button value="night">Natt</button></div>
+<label><input id="motion" type="checkbox"> Rörelser i landskapet</label>
+</section>
+</header>
+<button hidden id="restore"></button>
   <main id="main">{{ content }}</main>
   <footer class="site-footer">
     <div class="container footer-main">
       <div>
         <a class="footer-brand" href="{{ '/' | relative_url }}">rossolution<span>.</span></a>
-        <p>Technical Solution Architect &amp; IT Specialist.<br>Från Rossö, för verksamheter med komplex IT.</p>
+        <p>Lösningsarkitektur och IT-specialisttjänster<br>från Rossö i Bohuslän.</p>
       </div>
       <div class="footer-links">
         <div><strong>Utforska</strong><a href="{{ '/#expertis' | relative_url }}">Expertis</a><a href="{{ '/#arbetssatt' | relative_url }}">Arbetssätt</a><a href="{{ '/tools/' | relative_url }}">IT-verktyg</a><a href="{{ '/articles/' | relative_url }}">Artiklar & nyheter</a></div>
         <div><strong>Kontakt</strong><a href="mailto:info@rossolution.se">info@rossolution.se</a><span>Rossö · Bohuslän</span></div>
       </div>
     </div>
-    <div class="container footer-bottom"><span>© {{ site.time | date: '%Y' }} Rossolution</span><span>Byggd för att vara tydlig, snabb och lätt att hålla aktuell.</span></div>
+    <div class="container footer-bottom"><span>© {{ site.time | date: '%Y' }} Rossolution</span><span>Identitet · Säkerhet · Infrastruktur</span></div>
   </footer>
 </body>
 </html>

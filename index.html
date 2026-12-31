@@ -1,34 +1,32 @@
 ---
 layout: default
+home: true
 title: Teknisk lösningsarkitektur & IT-specialistkompetens
 description: Rossolution kombinerar teknisk lösningsarkitektur och praktisk IT-specialistkompetens inom identitet, cybersäkerhet, Microsoft 365 och hybrid IT-infrastruktur.
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="eyebrow-line"></span> LÖSNINGSARKITEKTUR & TEKNISK SPECIALISTKOMPETENS</div>
-      <h1 id="hero-title">Komplex IT.<br><span>Klarsynta lösningar.</span></h1>
-      <p class="hero-role"><span class="hero-role-dot" aria-hidden="true"></span>Technical Solution Architect <span class="hero-role-amp">&amp;</span> IT Specialist</p>
-      <p class="hero-lead">Rossolution förenar teknisk lösningsarkitektur med praktiskt specialistarbete inom identitet, cybersäkerhet och hybrid IT-infrastruktur. Från analys och design till implementation, felsökning och vidareutveckling.</p>
-      <div class="hero-buttons"><a class="button button-primary" href="#kontakt">Berätta om ert behov <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#expertis">Se vad jag kan hjälpa till med <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-footnote"><span class="status-dot" aria-hidden="true"></span> Utgår från Rossö · Arbetar på distans och på plats</div>
-    </div>
-    <div class="hero-visual">
-      <img src="{{ '/assets/images/hero-network.svg' | relative_url }}" alt="Illustration av sammankopplade identitets-, säkerhets- och infrastruktursystem" width="780" height="620" fetchpriority="high">
-      <div class="hero-visual-label"><span class="label-icon" aria-hidden="true">✳</span><span><strong>Helhet före stuprör</strong><small>Identitet / Säkerhet / Infrastruktur</small></span></div>
-    </div>
-  </div>
-  <div class="container capabilities" aria-label="Rossolutions fokusområden"><span>IDENTITET & ÅTKOMST</span><span class="cap-divider" aria-hidden="true"></span><span>MICROSOFT 365 & INTUNE</span><span class="cap-divider" aria-hidden="true"></span><span>SÄKERHET & DRIFT</span><span class="cap-divider" aria-hidden="true"></span><span>HYBRID INFRASTRUKTUR</span></div>
-</section>
+<div class="hero">
+<div class="landscape">{% include rosso.svg %}</div>
+<div class="intro"><small>Rossolution <span>/</span> Rossö, Bohuslän</small>
+<h1 id="hero-title">Helheten i<br><em>er IT-miljö.</em></h1>
+<p>Vi får identitet, säkerhet och infrastruktur att fungera tillsammans. Vi hjälper er från första skiss till fungerande drift.</p>
+<div class="actions"><a class="cta" href="#kontakt">Kontakta oss　↗</a><a href="#arbetssatt">Så arbetar vi　↓</a></div></div>
+
+</div>
+<div class="services">
+<a href="#iam"><small>01　/</small>Identitet &amp; IAM　↓</a>
+<a href="#m365"><small>02　/</small>Microsoft 365　↓</a>
+<a href="#security"><small>03　/</small>Cybersäkerhet　↓</a>
+<a href="#infra"><small>04　/</small>Infrastruktur　↓</a>
+<div class="island"><svg width="65" height="60" viewBox="115 253 445 390"><path d="M140 380L139 368 185 326 215 322 244 299 244 285 293 278 315 291 338 320 340 350 359 320 399 310 416 294 449 308 478 346 532 367 488 387 474 412 515 463 478 475 482 510 461 506 444 486 411 510 467 528 529 542 514 561 432 614 409 575 375 579 349 601 310 586 307 563 328 527 291 513 257 514 250 542 225 502 185 513 201 439 173 401 160 410 151 378Z" fill="currentColor"/><circle cx="288" cy="301" r="16" fill="#133e47"/></svg><small>Rossö<br>Strömstad</small></div></div>
 
 <section id="expertis" class="section section-services">
   <div class="container">
     <div class="section-heading"><div><span class="section-kicker">01 / EXPERTIS</span><h2>Rätt kompetens<br>när helheten är komplex.</h2></div><p>Från en svårtolkad inloggning till arkitekturfrågor över flera plattformar. Lösningsdesign och specialistkunskap som håller ihop hela vägen till fungerande drift.</p></div>
     <div class="services-grid">
-      <article class="service-card"><span class="service-no">01</span><div class="service-icon identity" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="6"/><path d="M9 31v-3c0-5 5-8 11-8s11 3 11 8v3H9Z"/><path d="M6 9h6M28 9h6"/></svg></div><h3>Identitet & IAM</h3><p>Skapa ordning i identiteter, behörigheter och inloggning – även när miljön består av många sammankopplade system.</p><div class="service-tags"><span>Entra ID</span><span>SSO</span><span>SAML / OIDC</span></div></article>
-      <article class="service-card"><span class="service-no">02</span><div class="service-icon endpoint" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="7" y="9" width="26" height="19" rx="3"/><path d="M16 33h8m-4-5v5M13 16h14M13 21h8"/></svg></div><h3>Microsoft 365 & klienter</h3><p>Håll ihop modern arbetsplats, enhetshantering och säker konfiguration från policy till praktisk felsökning.</p><div class="service-tags"><span>Intune</span><span>M365</span><span>Endpoint</span></div></article>
-      <article class="service-card"><span class="service-no">03</span><div class="service-icon security" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5 33 10v9c0 9-5 14-13 17C12 33 7 28 7 19v-9L20 5Z"/><path d="m14 20 4 4 8-9"/></svg></div><h3>Säkerhet & analys</h3><p>Praktiskt säkerhetsarbete med fokus på synlighet, riskreducering och genomförbara förbättringar.</p><div class="service-tags"><span>Defender</span><span>Sentinel</span><span>Zero Trust</span></div></article>
-      <article class="service-card"><span class="service-no">04</span><div class="service-icon infrastructure" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="7" y="6" width="26" height="10" rx="2"/><rect x="7" y="23" width="26" height="10" rx="2"/><path d="M12 11h1m4 0h1m-6 17h1m4 0h1M20 16v7"/></svg></div><h3>Infrastruktur & datacenter</h3><p>Stabila plattformar, trafikflöden och tillgänglighet – från servermiljön till anslutningen mot omvärlden.</p><div class="service-tags"><span>Datacenter</span><span>F5 BIG-IP</span><span>Reverse proxy</span></div></article>
+      <article class="service-card" id="iam"><span class="service-no">01</span><div class="service-icon identity" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="6"/><path d="M9 31v-3c0-5 5-8 11-8s11 3 11 8v3H9Z"/><path d="M6 9h6M28 9h6"/></svg></div><h3>Identitet & IAM</h3><p>Skapa ordning i identiteter, behörigheter och inloggning – även när miljön består av många sammankopplade system.</p><div class="service-tags"><span>Entra ID</span><span>SSO</span><span>SAML / OIDC</span></div></article>
+      <article class="service-card" id="m365"><span class="service-no">02</span><div class="service-icon endpoint" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="7" y="9" width="26" height="19" rx="3"/><path d="M16 33h8m-4-5v5M13 16h14M13 21h8"/></svg></div><h3>Microsoft 365 & klienter</h3><p>Håll ihop modern arbetsplats, enhetshantering och säker konfiguration från policy till praktisk felsökning.</p><div class="service-tags"><span>Intune</span><span>M365</span><span>Endpoint</span></div></article>
+      <article class="service-card" id="security"><span class="service-no">03</span><div class="service-icon security" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5 33 10v9c0 9-5 14-13 17C12 33 7 28 7 19v-9L20 5Z"/><path d="m14 20 4 4 8-9"/></svg></div><h3>Säkerhet & analys</h3><p>Praktiskt säkerhetsarbete med fokus på synlighet, riskreducering och genomförbara förbättringar.</p><div class="service-tags"><span>Defender</span><span>Sentinel</span><span>Zero Trust</span></div></article>
+      <article class="service-card" id="infra"><span class="service-no">04</span><div class="service-icon infrastructure" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect x="7" y="6" width="26" height="10" rx="2"/><rect x="7" y="23" width="26" height="10" rx="2"/><path d="M12 11h1m4 0h1m-6 17h1m4 0h1M20 16v7"/></svg></div><h3>Infrastruktur & datacenter</h3><p>Stabila plattformar, trafikflöden och tillgänglighet – från servermiljön till anslutningen mot omvärlden.</p><div class="service-tags"><span>Datacenter</span><span>F5 BIG-IP</span><span>Reverse proxy</span></div></article>
     </div>
   </div>
 </section>
@@ -85,7 +83,7 @@ description: Rossolution kombinerar teknisk lösningsarkitektur och praktisk IT-
 </section>
 
 <section id="om" class="section about-section">
-  <div class="container about-grid"><div><span class="section-kicker">05 / OM ROSSOLUTION</span><h2>Teknisk lösningsarkitekt.<br><span>IT-specialist i praktiken.</span></h2></div><div><p>Rossolution drivs av Stefan Jonsson och utgår från Rossö i Bohuslän. Inriktningen kan sammanfattas som <strong>Technical Solution Architect &amp; IT Specialist</strong> – ett helhetsperspektiv på arkitektur förenat med tekniskt djup i genomförandet.</p><p>Erfarenheten kommer från stora, blandade IT-miljöer. Fokus ligger på att förstå beroenden, utforma hållbara lösningar, genomföra förändringar och lösa problem där identitet, säkerhet och infrastruktur möts.</p><div class="about-points"><span><b>↗</b> Lösningsdesign</span><span><b>↗</b> Teknisk implementation</span><span><b>↗</b> Felsökning &amp; överlämning</span></div></div></div>
+  <div class="container about-grid"><div><span class="section-kicker">05 / OM ROSSOLUTION</span><h2>IT-specialister med bas<br><span>på Rossö i Bohuslän.</span></h2></div><div><p>Rossolution hjälper företag och organisationer att utveckla och förvalta IT-miljöer där lokala system och molntjänster behöver fungera tillsammans.</p><p>Vi kartlägger beroenden, utformar lösningar och genomför förändringar tillsammans med er IT-organisation. Vi arbetar både på distans och på plats och dokumenterar lösningen så att ni kan förvalta den vidare.</p><div class="about-points"><span><b>↗</b> Lösningsdesign</span><span><b>↗</b> Teknisk implementation</span><span><b>↗</b> Felsökning &amp; överlämning</span></div></div></div>
 </section>
 
 <section id="kontakt" class="contact-section"><div class="container contact-panel"><div><span class="section-kicker">06 / KONTAKT</span><h2>Har ni en utmaning<br>som behöver lösas?</h2><p>Beskriv gärna vad det gäller – oavsett om frågan är avgränsad eller spänner över flera system.</p><a class="button button-light" href="mailto:info@rossolution.se?subject=F%C3%B6rfr%C3%A5gan%20till%20Rossolution">Skicka ett mejl <span aria-hidden="true">↗</span></a></div><div class="contact-side"><span>EN DIREKT KONTAKTVÄG</span><a href="mailto:info@rossolution.se">info@rossolution.se</a><div class="contact-ornament" aria-hidden="true">R<span>.</span></div></div></div></section>
