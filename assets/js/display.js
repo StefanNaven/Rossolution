@@ -47,7 +47,18 @@ function lunar(time){
  const lit=Math.sin(angle)>=0?1:0,c=Math.cos(angle)
  return 'M0 -53 A53 53 0 0 '+lit+' 0 53 A'+Math.abs(53*c)+' 53 0 0 '+(c>=0?1-lit:lit)+' 0 -53Z'
 }
-if(typeof document==='undefined')module.exports={solar,daylight,sunTimes,lunar}
+function illustrationUrl(src,origin,phase,moonIndex){
+ const url=new URL(src,origin)
+ if(url.origin!==origin || !/^\/assets\/images\/(architecture|compass|news-(architecture|default|security))\.svg$/.test(url.pathname)) return src
+ const hasMoon=!url.pathname.endsWith('/news-architecture.svg')
+ const variant=phase==='night'&&hasMoon?'night-'+moonIndex:phase
+ // WebKit can reuse the previous SVG rendering when only the fragment changes.
+ // The query separates cached renderings; the fragment selects the SVG's :target.
+ url.searchParams.set('sky',variant)
+ url.hash=phase==='day'?'':variant
+ return url.href
+}
+if(typeof document==='undefined')module.exports={solar,daylight,sunTimes,lunar,illustrationUrl}
 else {
  const $=id=>document.getElementById(id),root=document.documentElement
  const dark=matchMedia('(prefers-color-scheme: dark)'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -82,13 +93,9 @@ else {
   root.dataset.sky=phase
   const angle=elongation(now)*(coords[0]<0?-1:1)
   const moonIndex=(Math.round(angle*16/Math.PI)%32+32)%32
-  // Only the built-in illustrations define SVG fragments for the four light conditions.
   for(const img of document.querySelectorAll('.perspective-art img,.news-image img,.article-image img,.tool-illustration')){
-   const url=new URL(img.src)
-   if(url.origin!==location.origin || !/^\/assets\/images\/(architecture|compass|news-(architecture|default|security))\.svg$/.test(url.pathname)) continue
-   const hasMoon=!url.pathname.endsWith('/news-architecture.svg')
-   url.hash=phase==='night'&&hasMoon?'night-'+moonIndex:phase==='day'?'':phase
-   if(img.src!==url.href) img.src=url.href
+   const src=illustrationUrl(img.src,location.origin,phase,moonIndex)
+   if(img.src!==src) img.src=src
   }
   $('phase')?.setAttribute('d',lunar(now))
   $('moon')?.setAttribute('transform','translate(1215 285) rotate('+(coords[0]<0?180:0)+')')
