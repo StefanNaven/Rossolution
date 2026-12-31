@@ -3,7 +3,7 @@ title: "Säkerhet som också fungerar i driften"
 description: "Säkerhetsförbättringar får större värde när de går att förstå, följa upp och förvalta i vardagen."
 category: Säkerhet
 image: /assets/images/news-security.svg
-image_alt: "Abstrakt illustration av en skyddad teknisk plattform"
+image_alt: "En rödvit livboj på bryggan framför sjöbodar och en segelbåt."
 ---
 
 En säkerhetsåtgärd kan vara helt rimlig på papperet men svår att hantera i en verksamhet där tjänsterna måste fungera dygnet runt. Därför behöver säkerhet och drift hänga ihop från början.

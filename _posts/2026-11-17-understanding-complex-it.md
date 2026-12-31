@@ -3,7 +3,7 @@ title: "Att skapa överblick i en komplex IT-miljö"
 description: "När flera system är beroende av varandra blir kartläggning ofta ett viktigare första steg än ytterligare en punktinsats."
 category: Infrastruktur
 image: /assets/images/news-architecture.svg
-image_alt: "Illustration av sammankopplade tekniska system i en hybrid IT-miljö"
+image_alt: "Ett stiliserat sjökort med en markerad rutt mellan öar och skär."
 ---
 
 När något slutar fungera är det naturligt att börja i den komponent där felet märks. Men i större IT-miljöer uppstår problemen ofta i samspelet mellan olika delar: identitet, nätverk, certifikat, klienter och tjänster.

@@ -18,7 +18,7 @@ title: "Så här ser en nyhet ut"
 description: "En kort beskrivning som visas i listningen."
 category: Identitet
 image: /assets/images/news-default.svg
-image_alt: "Abstrakt illustration med Rossolutions symbol"
+image_alt: "Segelbåtar på sundet framför röda sjöbodar."
 ---
 
 Här skriver du inledningen.

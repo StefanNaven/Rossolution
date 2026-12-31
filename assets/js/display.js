@@ -63,6 +63,13 @@ else {
   const now=Date.now(),coords=exact||estimate[0]
   const phase=preview||({light:'day',dark:'night',system:dark.matches?'night':'day',auto:daylight(now,coords)})[mode]
   root.dataset.sky=phase
+  // Only the built-in illustrations define SVG fragments for the four light conditions.
+  for(const img of document.querySelectorAll('.perspective-art img,.news-image img,.article-image img,.tool-illustration')){
+   const url=new URL(img.src)
+   if(url.origin!==location.origin || !/^\/assets\/images\/(architecture|compass|news-(architecture|default|security))\.svg$/.test(url.pathname)) continue
+   url.hash=phase==='day'?'':phase
+   if(img.src!==url.href) img.src=url.href
+  }
   $('phase')?.setAttribute('d',lunar(now))
   $('moon')?.setAttribute('transform','translate(1215 285) rotate('+(coords[0]<0?180:0)+')')
   $('info').textContent=preview?'Förhandsvisning · '+names[phase]:modes[mode]+' · '+names[phase]
